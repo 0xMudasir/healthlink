@@ -3,6 +3,7 @@ const Patient = require('../models/Patient');
 const Doctor = require('../models/Doctor');
 const { formatMongooseError } = require('../utils/errorResponse');
 const notify = require('../utils/notify');
+const doctorName = require('../utils/doctorName');
 
 /**
  * Resolve the Patient profile for the logged-in patient user.
@@ -155,9 +156,9 @@ const updateAppointmentStatus = async (req, res) => {
 
     // Notify the patient when the status changes to a meaningful state.
     if (status && ['confirmed', 'rejected', 'completed'].includes(status) && populated.patientId) {
-      const doctorName = populated.doctorId ? populated.doctorId.name : 'a doctor';
+      const doctor = populated.doctorId ? doctorName(populated.doctorId.name) : 'a doctor';
       const messages = {
-        confirmed: `Your appointment on ${populated.date} at ${populated.time} has been confirmed with ${doctorName}.`,
+        confirmed: `Your appointment on ${populated.date} at ${populated.time} has been confirmed with ${doctor}.`,
         rejected: `Your appointment on ${populated.date} at ${populated.time} has been rejected.`,
         completed: `Your appointment on ${populated.date} at ${populated.time} has been marked as completed.`,
       };

@@ -12,6 +12,7 @@ import InputField from '@/components/InputField';
 import Loading from '@/components/Loading';
 import Avatar from '@/components/Avatar';
 import PageHeader from '@/components/PageHeader';
+import { doctorName } from '@/lib/doctorName';
 
 const empty = {
   name: '', email: '', password: '',
@@ -200,7 +201,7 @@ export default function AdminDoctorsPage() {
         onClose={() => setDeleteTarget(null)}
         onConfirm={handleDelete}
         loading={deleting}
-        title={`Delete Dr. ${deleteTarget?.name}?`}
+        title={`Delete ${doctorName(deleteTarget?.name)}?`}
         message="This will permanently remove the doctor and their login account. This cannot be undone."
         confirmLabel="Delete Doctor"
       />
@@ -236,7 +237,7 @@ function DoctorCard({ doctor: d, onEdit, onDelete }) {
       <div className="mt-10 flex flex-1 flex-col px-5 pb-0 pt-1">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <h3 className="truncate font-bold text-ink-900 leading-snug">Dr. {d.name}</h3>
+            <h3 className="truncate font-bold text-ink-900 leading-snug">{doctorName(d.name)}</h3>
             {/* Specialty badge with icon */}
             <span className={`mt-1.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${theme.badge}`}>
               <SpecIcon size={11} />

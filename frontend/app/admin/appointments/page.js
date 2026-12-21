@@ -15,6 +15,7 @@ import InputField from '@/components/InputField';
 import Loading from '@/components/Loading';
 import Avatar from '@/components/Avatar';
 import PageHeader from '@/components/PageHeader';
+import { doctorName } from '@/lib/doctorName';
 
 const statusBorder = {
   pending: 'border-l-amber-400',
@@ -114,7 +115,7 @@ export default function AdminAppointmentsPage() {
 
   const doctorOptions = doctors.map((d) => ({
     value: d._id,
-    label: `Dr. ${d.name} — ${d.specialization}`,
+    label: `${doctorName(d.name)} — ${d.specialization}`,
   }));
 
   return (
@@ -185,7 +186,7 @@ export default function AdminAppointmentsPage() {
                 <div className="p-3">
                   <div className="text-xs text-ink-400">Assigned Doctor</div>
                   <div className="mt-0.5 text-sm font-medium text-ink-700">
-                    {managing.doctorId?.name ? `Dr. ${managing.doctorId.name}` : 'Unassigned'}
+                    {managing.doctorId?.name ? doctorName(managing.doctorId.name) : 'Unassigned'}
                   </div>
                 </div>
               </div>
@@ -257,7 +258,7 @@ function AppointmentCard({ appointment: a, onManage }) {
               <>
                 <Avatar name={a.doctorId.name} size={32} />
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-ink-700">Dr. {a.doctorId.name}</p>
+                  <p className="truncate text-sm font-medium text-ink-700">{doctorName(a.doctorId.name)}</p>
                   <p className="text-xs text-ink-400 truncate">{a.doctorId.specialization}</p>
                 </div>
               </>

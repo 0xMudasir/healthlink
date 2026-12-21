@@ -11,6 +11,7 @@ import InputField from '@/components/InputField';
 import Loading from '@/components/Loading';
 import Avatar from '@/components/Avatar';
 import PageHeader from '@/components/PageHeader';
+import { doctorName } from '@/lib/doctorName';
 
 export default function BookAppointmentPage() {
   const [doctors, setDoctors] = useState(null);
@@ -123,7 +124,7 @@ export default function BookAppointmentPage() {
                             </span>
                           </div>
                           <div className="min-w-0">
-                            <div className="font-bold text-ink-800">Dr. {d.name}</div>
+                            <div className="font-bold text-ink-800">{doctorName(d.name)}</div>
                             <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${theme.badge}`}>
                               <SpecIcon size={10} />
                               {d.specialization}
@@ -181,7 +182,7 @@ export default function BookAppointmentPage() {
                       </span>
                     </div>
                     <div>
-                      <div className="font-bold text-ink-800">Dr. {selected.name}</div>
+                      <div className="font-bold text-ink-800">{doctorName(selected.name)}</div>
                       <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${theme.badge}`}>
                         <SpecIcon size={10} /> {selected.specialization}
                       </span>
