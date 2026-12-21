@@ -1,67 +1,60 @@
-# 🏥 HealthLink — Healthcare Appointment & Treatment Management System
+# HealthLink
 
-A secure, role-based, full-stack healthcare platform where **patients** book appointments with
-**doctors**, and **admins** manage the clinical workflow. Once an appointment is confirmed and a
-doctor assigned, the patient enters a continuous treatment cycle with checkups, prescriptions,
-follow-ups, and email/in-app notifications.
+A role-based healthcare platform where patients book appointments, admins manage the clinic workflow, and doctors run
+each patient's treatment with checkups, prescriptions, follow-ups and notifications.
 
-> Final Term Project — Full Stack Programming Lab (BSSE-VI A)
+Built as the final term project for the Full Stack Programming Lab at Air University (BS Software Engineering).
 
-**Roles:** `Admin` · `Doctor` · `Patient`
+![HealthLink admin overview with doctor, patient and appointment counts](docs/images/admin-overview.png)
 
----
+## Features
 
-## 🧱 Tech Stack
+- **Authentication and roles:** registration, bcrypt-hashed passwords, JWT login, protected routes and role-based
+  access for Admin, Doctor and Patient, enforced in both the API and the Next.js middleware.
+- **Doctor and patient management:** full CRUD for admins with validation; each profile comes with its own login
+  account.
+- **Appointments:** patients book, admins and doctors approve, reject or complete, and admins assign a doctor. Each
+  role sees only its own appointments.
+- **Treatments:** start from a confirmed appointment, record checkups with vitals, schedule follow-ups and update the
+  status.
+- **Prescriptions:** medications with dosage, frequency and duration, linked to appointments.
+- **Notifications:** an in-app bell (polling every 20 seconds) and Nodemailer emails on booking, confirmation,
+  follow-up and prescription.
+- **Interface:** responsive dashboards for each role, reusable components, toasts, status badges and confirmation
+  dialogs.
+
+## Tech stack
 
 | Layer | Technology |
-|-------|-----------|
+|---|---|
 | Frontend | Next.js 14 (App Router), React 18, Tailwind CSS, Axios, react-hot-toast |
-| Backend | Node.js, Express.js |
-| Database | MongoDB (Mongoose ODM) |
-| Auth | JWT + bcrypt |
-| Notifications | Nodemailer (email) + in-app bell (mobile-alert simulation) |
+| Backend | Node.js, Express |
+| Database | MongoDB with Mongoose |
+| Auth | JWT, bcrypt |
+| Email | Nodemailer |
 
----
+## Getting started
 
-## 📁 Project Structure
-
-```
-Final_Term_Project_HLApp/
-├── backend/
-│   ├── config/db.js            # Mongo connection
-│   ├── models/                 # User, Doctor, Patient, Appointment, Treatment, Prescription, Notification
-│   ├── controllers/            # auth, doctor, patient, appointment, treatment, prescription, notification
-│   ├── routes/                 # one router per resource
-│   ├── middleware/             # auth.js (verify JWT), role.js (RBAC guard)
-│   ├── utils/                  # sendEmail, notify, generateToken, errorResponse, seed
-│   ├── .env                    # environment variables
-│   ├── server.js               # Express entry point
-│   └── TESTING.md              # backend API test guide
-└── frontend/
-    ├── app/
-    │   ├── (auth)/login, register
-    │   ├── admin/  doctor/  patient/   # role dashboards (layout + pages)
-    │   ├── layout.js  page.js  not-found.js
-    │   └── globals.css
-    ├── components/              # Sidebar, Navbar, NotificationBell, Card, Table, Modal, Badge, …
-    ├── context/AuthContext.js   # session + login/register/logout
-    ├── lib/api.js               # Axios instance (JWT interceptor)
-    ├── middleware.js            # protected routing + role isolation
-    └── TESTING.md               # frontend test guide
-```
-
----
-
-## 🚀 Getting Started
-
-**Prerequisites:** Node.js 18+ and a running MongoDB (local `mongodb://localhost:27017`).
+Prerequisites: Node.js 18+ and MongoDB running locally (`mongodb://localhost:27017`).
 
 ### 1. Backend
+
+Create `backend/.env` (it is git-ignored):
+
+```env
+PORT=5000
+MONGO_URI=mongodb://localhost:27017/healthlink
+JWT_SECRET=change-me
+JWT_EXPIRES_IN=7d
+EMAIL_USER=your_email@gmail.com      # optional: emails are logged to the console until set
+EMAIL_PASS=your_app_password         # Gmail app password
+CLIENT_URL=http://localhost:3000
+```
 
 ```bash
 cd backend
 npm install
-npm run seed        # seeds 1 admin + 15 doctors + 15 patients
+npm run seed        # 1 admin, 15 doctors, 15 patients
 npm run dev         # http://localhost:5000
 ```
 
@@ -73,93 +66,82 @@ npm install
 npm run dev         # http://localhost:3000
 ```
 
-Open **http://localhost:3000**.
+The frontend reads `NEXT_PUBLIC_API_URL` from `frontend/.env.local` (default `http://localhost:5000/api`).
 
-### Seeded logins (password: `password123`)
+## Usage
+
+Sign in with a seeded account. The password for every seeded account is `password123`.
 
 | Role | Email |
-|------|-------|
+|---|---|
 | Admin | `admin@healthlink.com` |
-| Doctors | `doctor1@healthlink.com` … `doctor15@healthlink.com` |
-| Patients | `patient1@healthlink.com` … `patient15@healthlink.com` |
+| Doctors | `doctor1@healthlink.com` to `doctor15@healthlink.com` |
+| Patients | `patient1@healthlink.com` to `patient15@healthlink.com` |
 
----
+A typical flow:
 
-## ⚙️ Environment Variables (`backend/.env`)
+1. A **patient** books an appointment.
+2. The **admin** confirms it and assigns a doctor.
+3. The **doctor** starts a treatment, records checkups, schedules follow-ups and writes prescriptions.
+4. The patient is notified in the app and by email at each step.
 
-```env
-PORT=5000
-MONGO_URI=mongodb://localhost:27017/healthlink
-JWT_SECRET=your_super_secret_key
-JWT_EXPIRES_IN=7d
-EMAIL_USER=your_email@gmail.com      # optional — emails are simulated (logged) until set
-EMAIL_PASS=your_app_password         # Gmail app password
-CLIENT_URL=http://localhost:3000
-```
-
-The frontend reads `NEXT_PUBLIC_API_URL` from `frontend/.env.local` (default
-`http://localhost:5000/api`).
-
-> **Emails:** with placeholder credentials, notifications are *simulated* and printed to the
-> backend console (`📧 [SIMULATED EMAIL] …`). Set a real Gmail address + app password to send.
-
----
-
-## ✨ Features
-
-- **Authentication** — register, bcrypt-hashed passwords, JWT login, protected routes, role-based
-  access control, logout, blocked unauthorized API access.
-- **Doctor & Patient management** — full CRUD (admin), validation, seed of 15 + 15, linked login
-  accounts created/removed with each profile.
-- **Appointments** — patients book, admin/doctor approve/reject/complete, assign doctor, role-
-  filtered views.
-- **Treatments** — start from a confirmed appointment, record checkups (with vitals), schedule
-  follow-ups, update status.
-- **Prescriptions** — medications with dosage/frequency/duration, linked to appointments.
-- **Notifications** — in-app bell (20s polling) + Nodemailer email on booking, confirmation,
-  follow-up, and prescription.
-- **UI** — teal/emerald medical theme, responsive sidebar dashboards, reusable components, toasts,
-  status badges, confirmation dialogs.
-
----
-
-## 🔌 API Endpoints
+## API
 
 | Method | Route | Access |
-|--------|-------|--------|
+|---|---|---|
 | POST | `/api/auth/register` | Public |
 | POST | `/api/auth/login` | Public |
-| GET | `/api/auth/me` | Auth |
-| GET / POST | `/api/doctors` | GET: Auth · POST: Admin |
-| GET / PUT / DELETE | `/api/doctors/:id` | GET: Auth · PUT/DELETE: Admin |
-| GET / POST | `/api/patients` | Admin / Doctor |
+| GET | `/api/auth/me` | Signed in |
+| GET / POST | `/api/doctors` | GET: signed in · POST: Admin |
+| GET / PUT / DELETE | `/api/doctors/:id` | GET: signed in · PUT, DELETE: Admin |
+| GET / POST | `/api/patients` | Admin, Doctor |
 | PUT / DELETE | `/api/patients/:id` | Admin |
 | POST | `/api/appointments` | Patient |
-| GET | `/api/appointments` | Auth (role-filtered) |
-| PUT | `/api/appointments/:id/status` | Admin / Doctor |
-| GET / POST | `/api/treatments` | GET: Auth (filtered) · POST: Doctor/Admin |
-| GET / PUT | `/api/treatments/:id` | GET: Auth · PUT: Doctor/Admin |
-| GET / POST | `/api/prescriptions` | GET: Auth (filtered) · POST: Doctor/Admin |
-| GET | `/api/prescriptions/:id` | Auth |
-| GET | `/api/notifications` | Auth |
-| PUT | `/api/notifications/:id/read`, `/read-all` | Auth |
+| GET | `/api/appointments` | Signed in (filtered by role) |
+| PUT | `/api/appointments/:id/status` | Admin, Doctor |
+| GET / POST | `/api/treatments` | GET: signed in (filtered) · POST: Doctor, Admin |
+| GET / PUT | `/api/treatments/:id` | GET: signed in · PUT: Doctor, Admin |
+| GET / POST | `/api/prescriptions` | GET: signed in (filtered) · POST: Doctor, Admin |
+| GET | `/api/prescriptions/:id` | Signed in |
+| GET | `/api/notifications` | Signed in |
+| PUT | `/api/notifications/:id/read`, `/read-all` | Signed in |
 
----
+## Project structure
 
-## 🧪 Testing
+```
+backend/
+  config/        MongoDB connection
+  models/        User, Doctor, Patient, Appointment, Treatment, Prescription, Notification
+  controllers/   one controller per resource
+  routes/        one router per resource
+  middleware/    JWT verification and role guard
+  utils/         email, notifications, tokens, errors, seed script
+  server.js      Express entry point
+frontend/
+  app/           login and register, plus admin, doctor and patient dashboards
+  components/    sidebar, navbar, notification bell, cards, tables, modals, badges
+  context/       auth session
+  lib/api.js     Axios instance with the JWT interceptor
+  middleware.js  protected routes and role isolation
+```
 
-Step-by-step, copy-paste test guides:
+## Testing
 
-- **Backend:** [backend/TESTING.md](backend/TESTING.md) — PowerShell/REST tests for every endpoint.
-- **Frontend:** [frontend/TESTING.md](frontend/TESTING.md) — browser click-paths + a middleware check.
+Step-by-step manual test guides:
 
----
+- Backend: [backend/TESTING.md](backend/TESTING.md), REST calls for every endpoint.
+- Frontend: [frontend/TESTING.md](frontend/TESTING.md), browser click-paths and a middleware check.
 
-## 📝 Submission Checklist
+## Roadmap
 
-- [ ] Repo named `Full-Stack-Programming-Lab`
-- [ ] Collaborator added: `sharifali.aulecturer@gmail.com`
-- [ ] Code inside folder `Final_Term_Project_HLApp`
-- [ ] Pushed to GitHub
-- [ ] Word/PDF doc with output screenshots + repo URL
-- [ ] Uploaded to GCR
+- Automated API and UI tests to replace the manual guides.
+- Real-time notifications instead of polling.
+- Docker Compose setup and a public demo.
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+## Contact
+
+Mudasir Ali · GitHub [@0xMudasir](https://github.com/0xMudasir)
