@@ -9,6 +9,7 @@ import Badge from '@/components/Badge';
 import Loading from '@/components/Loading';
 import Avatar from '@/components/Avatar';
 import PageHeader from '@/components/PageHeader';
+import { doctorName } from '@/lib/doctorName';
 
 export default function PatientTreatmentsPage() {
   const [treatments, setTreatments] = useState(null);
@@ -54,7 +55,7 @@ export default function PatientTreatmentsPage() {
                   <Avatar name={t.doctorId?.name} size={44} />
                   <div>
                     <p className="font-semibold text-ink-900">
-                      Dr. {t.doctorId?.name?.replace(/^Dr\.?\s*/i, '')}
+                      {doctorName(t.doctorId?.name)}
                     </p>
                     <p className="text-sm text-ink-500">{t.doctorId?.specialization}</p>
                   </div>

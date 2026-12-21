@@ -20,6 +20,7 @@ import Loading from '@/components/Loading';
 import Badge from '@/components/Badge';
 import Avatar from '@/components/Avatar';
 import { useAuth } from '@/context/AuthContext';
+import { doctorName } from '@/lib/doctorName';
 
 const bloodGroupColors = {
   'A+': 'bg-rose-50 text-rose-700 ring-rose-200',
@@ -209,7 +210,7 @@ export default function MedicalHistoryPage() {
                   <div className="flex items-center gap-3">
                     <Avatar name={t.doctorId?.name} size={36} />
                     <div>
-                      <p className="font-semibold text-ink-800">Dr. {t.doctorId?.name}</p>
+                      <p className="font-semibold text-ink-800">{doctorName(t.doctorId?.name)}</p>
                       <p className="text-xs text-ink-500">{t.doctorId?.specialization}</p>
                     </div>
                   </div>
@@ -281,7 +282,7 @@ export default function MedicalHistoryPage() {
                   <div className="flex items-center gap-2.5">
                     <Avatar name={p.doctorId?.name} size={32} />
                     <div>
-                      <p className="text-sm font-semibold text-ink-800">Dr. {p.doctorId?.name}</p>
+                      <p className="text-sm font-semibold text-ink-800">{doctorName(p.doctorId?.name)}</p>
                       <p className="text-xs text-ink-500">{p.doctorId?.specialization}</p>
                     </div>
                   </div>

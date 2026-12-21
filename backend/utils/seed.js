@@ -88,7 +88,7 @@ const seed = async () => {
 
   // --- Doctors ---
   for (let i = 0; i < 15; i++) {
-    const name = `Dr. ${doctorFirstNames[i]} ${lastNames[i]}`;
+    const name = `${doctorFirstNames[i]} ${lastNames[i]}`;
     const email = `doctor${i + 1}@healthlink.com`;
     const user = await User.create({ name, email, password: DEFAULT_PASSWORD, role: 'doctor' });
     await Doctor.create({

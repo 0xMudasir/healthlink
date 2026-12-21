@@ -10,6 +10,7 @@ import ConfirmDialog from '@/components/ConfirmDialog';
 import Loading from '@/components/Loading';
 import Avatar from '@/components/Avatar';
 import PageHeader from '@/components/PageHeader';
+import { doctorName } from '@/lib/doctorName';
 
 const statusBorder = {
   pending: 'border-l-amber-400',
@@ -125,7 +126,7 @@ function PatientAppointmentCard({ appointment: a, onCancel }) {
               <>
                 <Avatar name={a.doctorId.name} size={48} />
                 <div>
-                  <p className="font-bold text-ink-900">Dr. {a.doctorId.name}</p>
+                  <p className="font-bold text-ink-900">{doctorName(a.doctorId.name)}</p>
                   <p className="text-xs font-medium text-brand-600">{a.doctorId.specialization}</p>
                 </div>
               </>

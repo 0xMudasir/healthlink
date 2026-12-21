@@ -7,6 +7,7 @@ import api from '@/lib/api';
 import Loading from '@/components/Loading';
 import Avatar from '@/components/Avatar';
 import PageHeader from '@/components/PageHeader';
+import { doctorName } from '@/lib/doctorName';
 
 export default function PatientPrescriptionsPage() {
   const [prescriptions, setPrescriptions] = useState(null);
@@ -52,7 +53,7 @@ export default function PatientPrescriptionsPage() {
                 <div className="flex items-center gap-2.5">
                   <Avatar name={p.doctorId?.name} size={38} />
                   <div>
-                    <p className="font-semibold text-ink-800">Dr. {p.doctorId?.name}</p>
+                    <p className="font-semibold text-ink-800">{doctorName(p.doctorId?.name)}</p>
                     <p className="flex items-center gap-1 text-xs text-ink-500">
                       <Stethoscope size={12} /> {p.doctorId?.specialization}
                     </p>
